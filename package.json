@@ -1,0 +1,14 @@
+{
+  "name": "nova-shop-monorepo",
+  "private": true,
+  "description": "Run API + React app together for local development",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev --prefix backend\" \"npm start --prefix frontend\"",
+    "server": "npm start --prefix backend",
+    "client": "npm start --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

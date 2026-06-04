@@ -1,0 +1,126 @@
+# Nova Shop — E-Commerce Website
+## CMP7246 Web Application Development | Deliverable 1: Client-Side
+
+---
+
+## Project Description
+
+**Nova Shop** is a fully functional e-commerce client-side website built with HTML5, CSS3, and vanilla JavaScript. It simulates a premium online retail store selling electronics, fashion, home goods, beauty products, and sports equipment.
+
+---
+
+## Website Functionality
+
+### Pages
+
+| Page | File | Description |
+|------|------|-------------|
+| Home / Landing | `index.html` | Hero section, featured products, categories, promo banner, newsletter, footer |
+| Products / Shop | `products.html` | Full product listing with sidebar filters, sorting, category tabs, grid/list views |
+| Login / Register | `login.html` | Tabbed auth page with login form and registration form |
+| Shopping Cart | `cart.html` | Cart management, quantity controls, coupon codes, order summary, checkout |
+
+### Key Features
+- **Persistent Shopping Cart** — items saved to localStorage, count shown in nav
+- **Form Validation** — real-time JS validation on all input fields (email, phone, password strength, etc.)
+- **Category Filtering** — filter products by category chip buttons
+- **Price Range Slider** — dynamic range input to filter by max price
+- **Product Sorting** — sort by price (asc/desc) or name A–Z
+- **Coupon Codes** — try NOVA10, SAVE20, STUDENT15 on the cart page
+- **Wishlist** — toggle wishlist per product (localStorage)
+- **Toast Notifications** — animated feedback messages throughout
+- **Password Strength Meter** — visual strength indicator on register form
+- **Responsive Design** — mobile-friendly with hamburger menu
+
+---
+
+## How to Run Locally
+
+1. Unzip the project folder
+2. Open `index.html` in any modern browser (Chrome, Firefox, Edge, Safari)
+3. **No server required** — this is a pure client-side project
+
+> ⚠️ Some browsers may restrict localStorage when opening files directly. If the cart doesn't persist, use VS Code Live Server or similar.
+
+---
+
+## File Structure
+
+```
+nova-shop/
+├── index.html          ← Homepage
+├── products.html       ← Shop / Product listing
+├── login.html          ← Login & Register (tabbed)
+├── cart.html           ← Shopping cart & checkout
+├── css/
+│   └── style.css       ← Complete design system & all styles
+├── js/
+│   └── main.js         ← All JavaScript: cart, validation, UI
+└── README.md           ← This file
+```
+
+---
+
+## Technologies Used
+
+| Technology | Usage |
+|-----------|-------|
+| **HTML5** | Semantic elements, forms, ARIA accessibility, meta tags |
+| **CSS3** | Flexbox, Grid, CSS Variables, animations, responsive design, Google Fonts |
+| **JavaScript (ES6+)** | Cart state management, form validation, DOM manipulation, localStorage |
+
+---
+
+## HTML Controls Used (Marking Criterion a — 15%)
+
+- `<input type="text">` — name fields
+- `<input type="email">` — email with pattern validation
+- `<input type="password">` — password with show/hide toggle
+- `<input type="tel">` — phone number
+- `<input type="date">` — date of birth
+- `<input type="range">` — price range filter
+- `<input type="checkbox">` — terms, marketing, filters
+- `<input type="radio">` — delivery options, rating filters
+- `<select>` — referral dropdown, sort dropdown
+- `<button>` — all interactive elements
+- `<form>` — login, register, newsletter, coupon
+- `<nav>`, `<header>`, `<main>`, `<footer>`, `<article>`, `<aside>`, `<section>` — semantic HTML5
+
+---
+
+## CSS Features (Marking Criterion b — 20%)
+
+- CSS Custom Properties (variables) for design system
+- Flexbox & CSS Grid layouts
+- Media queries for responsive design (1024px, 768px breakpoints)
+- Animations: `@keyframes fadeSlideUp`, `bump`, `slideInRight`, `fadeOut`
+- Sticky navigation with scroll-triggered shadow
+- Hover transitions on all interactive elements
+- Backdrop filter on navbar
+- Google Fonts: Playfair Display + DM Sans
+
+---
+
+## JavaScript Features (Marking Criterion c — 5%)
+
+- **Cart Module** — encapsulated cart state with localStorage persistence
+- **Form Validator** — reusable validation rules engine
+- **Real-time validation** — on blur and on input events
+- **Password strength** — 5-level strength indicator
+- **Product filtering** — by category, price, sort order
+- **Toast system** — programmatic notification component
+- **IntersectionObserver** — scroll-triggered animations
+
+---
+
+## Coupon Codes (for testing)
+| Code | Discount |
+|------|----------|
+| `NOVA10` | £10 off |
+| `SAVE20` | £20 off |
+| `STUDENT15` | £15 off |
+
+---
+
+*Submitted for CMP7246 Web Application Development — Deliverable 1 (Client-Side, 40%)*
+*Deadline: 6 March 2026*

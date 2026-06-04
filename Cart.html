@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your shopping cart — Nova Shop" />
+  <title>Shopping Cart — Nova Shop</title>
+  <link rel="stylesheet" href="/Style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Nova<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="login.html">Account</a></li>
+        <li><a href="cart.html" class="active">Cart</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" aria-label="Shopping cart">
+          <button class="nav-cart-btn" aria-label="View cart">🛒
+            <span class="cart-count hidden" aria-live="polite">0</span>
+          </button>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Shopping Cart</h1>
+      <ol class="breadcrumb" aria-label="Breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li class="active">Cart</li>
+      </ol>
+    </div>
+  </header>
+
+  <!-- ===== CART PAGE ===== -->
+  <main class="cart-page" id="main-content">
+    <div class="container">
+
+      <!-- Progress Steps -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:3rem;max-width:500px;margin-left:auto;margin-right:auto;margin-bottom:3rem;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--black);color:white;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;">1</div>
+          <span style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--black)">Cart</span>
+        </div>
+        <div style="flex:1;height:2px;background:var(--gray-light);margin:0 0.5rem;margin-bottom:1.2rem;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--gray-light);color:var(--gray);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;">2</div>
+          <span style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray)">Details</span>
+        </div>
+        <div style="flex:1;height:2px;background:var(--gray-light);margin:0 0.5rem;margin-bottom:1.2rem;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--gray-light);color:var(--gray);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;">3</div>
+          <span style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray)">Payment</span>
+        </div>
+      </div>
+
+      <div class="cart-layout">
+
+        <!-- ===== LEFT: CART ITEMS ===== -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+            <h2 style="font-size:1.4rem;">Your Items</h2>
+            <button onclick="Cart.clear()" style="font-size:0.8rem;color:var(--gray);background:none;border:none;cursor:pointer;text-decoration:underline;font-family:var(--font-body);">Clear cart</button>
+          </div>
+
+          <!-- Items render here -->
+          <div class="cart-items" id="cartItemsContainer" aria-live="polite">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Recommended products -->
+          <div style="margin-top:3rem;">
+            <h3 style="font-size:1rem;margin-bottom:1.25rem;color:var(--gray);font-weight:500;font-family:var(--font-body);">You might also like</h3>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;" id="cartRecommendations" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- ===== RIGHT: ORDER SUMMARY ===== -->
+        <div>
+          <div class="cart-summary">
+            <h3>Order Summary</h3>
+
+            <!-- Coupon -->
+            <div class="coupon-group">
+              <input type="text" id="couponInput" placeholder="COUPON CODE" maxlength="20"
+                     aria-label="Enter coupon code" autocomplete="off" />
+              <button class="btn btn-gold btn-sm" id="applyCoupon" type="button">Apply</button>
+            </div>
+            <p style="font-size:0.72rem;color:rgba(255,255,255,0.4);margin-bottom:1rem">Try: NOVA10 · SAVE20 · STUDENT15</p>
+
+            <!-- Shipping method -->
+            <div style="margin-bottom:1rem;">
+              <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:0.6rem;">Delivery Option</div>
+              <div style="display:flex;flex-direction:column;gap:0.5rem;">
+                <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;font-size:0.85rem;color:rgba(255,255,255,0.8);">
+                  <input type="radio" name="delivery" value="standard" checked style="accent-color:var(--gold)" />
+                  Standard (3–5 days) — Free over £50
+                </label>
+                <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;font-size:0.85rem;color:rgba(255,255,255,0.8);">
+                  <input type="radio" name="delivery" value="express" style="accent-color:var(--gold)" />
+                  Express (1–2 days) — £5.99
+                </label>
+                <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;font-size:0.85rem;color:rgba(255,255,255,0.8);">
+                  <input type="radio" name="delivery" value="nextday" style="accent-color:var(--gold)" />
+                  Next Day — £9.99
+                </label>
+              </div>
+            </div>
+
+            <div class="discount-row summary-row" data-discount="0" style="display:none;">
+              <span class="label">Discount</span>
+              <span class="value" style="color:#34d399" id="summaryDiscount">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Subtotal</span>
+              <span class="value" id="summarySubtotal">£0.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Shipping</span>
+              <span class="value" id="summaryShipping">£0.00</span>
+            </div>
+            <div class="summary-row">
+              <span class="label" style="font-size:0.75rem" id="shippingNote"></span>
+            </div>
+            <div class="summary-row total">
+              <span class="label" style="color:white;font-weight:700">Total</span>
+              <span class="value" id="summaryTotal">£0.00</span>
+            </div>
+
+            <button class="btn btn-gold btn-full" id="checkoutBtn" style="margin-top:1.5rem;font-size:1rem;padding:1rem;">
+              Proceed to Checkout →
+            </button>
+
+            <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:1rem;font-size:0.72rem;color:rgba(255,255,255,0.4);">
+              🔒 Secure checkout powered by SSL
+            </div>
+
+            <div style="display:flex;justify-content:center;gap:0.75rem;margin-top:0.75rem;font-size:1.4rem;">
+              <span title="Visa">💳</span>
+              <span title="Mastercard">💳</span>
+              <span title="PayPal">🅿️</span>
+              <span title="Apple Pay">🍎</span>
+            </div>
+          </div>
+
+          <!-- Delivery info -->
+          <div style="background:var(--cream);border:1px solid var(--gray-light);border-radius:var(--radius-lg);padding:1.25rem;margin-top:1rem;">
+            <div style="display:flex;gap:0.75rem;align-items:flex-start;margin-bottom:0.75rem;">
+              <span style="font-size:1.2rem">🚚</span>
+              <div>
+                <div style="font-size:0.8rem;font-weight:600;margin-bottom:0.2rem;">Free standard delivery on orders over £50</div>
+                <div style="font-size:0.75rem;color:var(--gray);">Estimated 3–5 working days</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <span style="font-size:1.2rem">↩️</span>
+              <div>
+                <div style="font-size:0.8rem;font-weight:600;margin-bottom:0.2rem;">30-day hassle-free returns</div>
+                <div style="font-size:0.75rem;color:var(--gray);">No questions asked</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /cart-layout -->
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Nova<span style="color:var(--gold)">.</span></a>
+          <p>Premium lifestyle products curated from around the world.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="products.html?cat=electronics">Electronics</a></li>
+            <li><a href="products.html?cat=fashion">Fashion</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="login.html#register">Register</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Nova Shop. All rights reserved.</p>
+        <div class="payment-icons">💳💳🅿️🍎</div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+  <script>
+    // Show discount row when coupon applied
+    const origApply = window.onload;
+    document.addEventListener('DOMContentLoaded', () => {
+      const discountRow = document.querySelector('.discount-row');
+      const originalApply = document.getElementById('applyCoupon');
+      if (originalApply) {
+        originalApply.addEventListener('click', () => {
+          setTimeout(() => {
+            const disc = parseFloat(discountRow?.dataset.discount || 0);
+            if (disc > 0 && discountRow) discountRow.style.display = 'flex';
+          }, 100);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

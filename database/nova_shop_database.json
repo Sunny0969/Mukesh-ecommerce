@@ -1,0 +1,283 @@
+{
+  "database": "nova_shop",
+  "description": "MongoDB database structure and sample data for Nova Shop e-commerce application",
+  "collections": {
+    "users": {
+      "schema": {
+        "firstName": "String (required)",
+        "lastName": "String (required)",
+        "email": "String (required, unique)",
+        "password": "String (required, hashed with bcrypt)",
+        "phone": "String (required)",
+        "dateOfBirth": "Date (optional)",
+        "referral": "String (optional)",
+        "marketing": "Boolean (default: false)",
+        "createdAt": "Date (default: Date.now)"
+      },
+      "sampleData": [
+        {
+          "firstName": "John",
+          "lastName": "Doe",
+          "email": "john.doe@example.com",
+          "password": "$2a$10$hashedpasswordexample",
+          "phone": "+44 7911 123456",
+          "dateOfBirth": "1990-01-15",
+          "referral": "social",
+          "marketing": true,
+          "createdAt": "2024-01-15T10:00:00Z"
+        },
+        {
+          "firstName": "Jane",
+          "lastName": "Smith",
+          "email": "jane.smith@example.com",
+          "password": "$2a$10$hashedpasswordexample",
+          "phone": "+44 7911 654321",
+          "dateOfBirth": "1992-05-20",
+          "referral": "friend",
+          "marketing": false,
+          "createdAt": "2024-01-20T14:30:00Z"
+        }
+      ]
+    },
+    "products": {
+      "schema": {
+        "productId": "String (required, unique)",
+        "name": "String (required)",
+        "category": "String (required, enum: electronics|fashion|home|beauty|sports)",
+        "price": "Number (required, min: 0)",
+        "originalPrice": "Number (optional, min: 0)",
+        "emoji": "String (default: '📦')",
+        "description": "String (optional)",
+        "quantity": "Number (required, min: 0)",
+        "rating": "Number (min: 0, max: 5)",
+        "ratingCount": "Number (default: 0)",
+        "badge": "String (enum: new|bestseller|sale|'')",
+        "inStock": "Boolean (default: true)",
+        "createdAt": "Date (default: Date.now)"
+      },
+      "sampleData": [
+        {
+          "productId": "p1",
+          "name": "Wireless Noise-Cancelling Headphones",
+          "category": "electronics",
+          "price": 149.99,
+          "originalPrice": 199.99,
+          "emoji": "🎧",
+          "description": "Premium wireless headphones with active noise cancellation",
+          "quantity": 50,
+          "rating": 5,
+          "ratingCount": 248,
+          "badge": "new",
+          "inStock": true
+        },
+        {
+          "productId": "p2",
+          "name": "Premium Leather Tote Bag",
+          "category": "fashion",
+          "price": 89.99,
+          "emoji": "👜",
+          "description": "Handcrafted leather tote bag",
+          "quantity": 30,
+          "rating": 4.5,
+          "ratingCount": 152,
+          "badge": "bestseller",
+          "inStock": true
+        },
+        {
+          "productId": "p3",
+          "name": "Smart Watch Pro Series",
+          "category": "electronics",
+          "price": 299.99,
+          "originalPrice": 399.99,
+          "emoji": "⌚",
+          "description": "Advanced smartwatch with health tracking",
+          "quantity": 25,
+          "rating": 5,
+          "ratingCount": 531,
+          "badge": "sale",
+          "inStock": true
+        },
+        {
+          "productId": "p4",
+          "name": "Scented Soy Candle Set",
+          "category": "home",
+          "price": 34.99,
+          "emoji": "🕯️",
+          "description": "Set of 3 scented soy candles",
+          "quantity": 60,
+          "rating": 4.5,
+          "ratingCount": 89,
+          "badge": "",
+          "inStock": true
+        },
+        {
+          "productId": "p5",
+          "name": "Vitamin C Brightening Serum",
+          "category": "beauty",
+          "price": 28.99,
+          "emoji": "✨",
+          "description": "Brightening serum with vitamin C",
+          "quantity": 40,
+          "rating": 5,
+          "ratingCount": 312,
+          "badge": "new",
+          "inStock": true
+        },
+        {
+          "productId": "p6",
+          "name": "Running Trainers Pro",
+          "category": "sports",
+          "price": 119.99,
+          "originalPrice": 149.99,
+          "emoji": "👟",
+          "description": "Professional running shoes",
+          "quantity": 35,
+          "rating": 4.5,
+          "ratingCount": 197,
+          "badge": "",
+          "inStock": true
+        },
+        {
+          "productId": "p7",
+          "name": "Silk Midi Dress — Midnight Blue",
+          "category": "fashion",
+          "price": 74.99,
+          "emoji": "👗",
+          "description": "Elegant silk midi dress",
+          "quantity": 20,
+          "rating": 5,
+          "ratingCount": 76,
+          "badge": "",
+          "inStock": true
+        },
+        {
+          "productId": "p8",
+          "name": "Portable Bluetooth Speaker",
+          "category": "electronics",
+          "price": 49.99,
+          "originalPrice": 69.99,
+          "emoji": "🔊",
+          "description": "Compact wireless speaker",
+          "quantity": 45,
+          "rating": 4.5,
+          "ratingCount": 423,
+          "badge": "sale",
+          "inStock": true
+        },
+        {
+          "productId": "p9",
+          "name": "Linen Throw Cushion Set (x4)",
+          "category": "home",
+          "price": 44.99,
+          "emoji": "🛋️",
+          "description": "Set of 4 premium linen cushions",
+          "quantity": 30,
+          "rating": 4.5,
+          "ratingCount": 64,
+          "badge": "",
+          "inStock": true
+        },
+        {
+          "productId": "p10",
+          "name": "Premium Non-Slip Yoga Mat",
+          "category": "sports",
+          "price": 39.99,
+          "emoji": "🧘",
+          "description": "Eco-friendly yoga mat",
+          "quantity": 50,
+          "rating": 5,
+          "ratingCount": 288,
+          "badge": "",
+          "inStock": true
+        },
+        {
+          "productId": "p11",
+          "name": "Deep Moisturising Face Cream",
+          "category": "beauty",
+          "price": 24.99,
+          "emoji": "🧴",
+          "description": "Hydrating face cream",
+          "quantity": 55,
+          "rating": 4.5,
+          "ratingCount": 155,
+          "badge": "",
+          "inStock": true
+        },
+        {
+          "productId": "p12",
+          "name": "100% Cashmere Winter Scarf",
+          "category": "fashion",
+          "price": 55.99,
+          "emoji": "🧣",
+          "description": "Luxury cashmere scarf",
+          "quantity": 25,
+          "rating": 5,
+          "ratingCount": 93,
+          "badge": "new",
+          "inStock": true
+        }
+      ]
+    },
+    "orders": {
+      "schema": {
+        "userId": "ObjectId (required, ref: User)",
+        "items": [
+          {
+            "productId": "String (required)",
+            "name": "String (required)",
+            "price": "Number (required)",
+            "quantity": "Number (required, min: 1)",
+            "emoji": "String (optional)"
+          }
+        ],
+        "subtotal": "Number (required)",
+        "shipping": "Number (default: 0)",
+        "discount": "Number (default: 0)",
+        "total": "Number (required)",
+        "deliveryOption": "String (enum: standard|express|nextday)",
+        "couponCode": "String (optional)",
+        "status": "String (enum: pending|processing|shipped|delivered|cancelled)",
+        "createdAt": "Date (default: Date.now)"
+      },
+      "sampleData": [
+        {
+          "userId": "ObjectId('507f1f77bcf86cd799439011')",
+          "items": [
+            {
+              "productId": "p1",
+              "name": "Wireless Noise-Cancelling Headphones",
+              "price": 149.99,
+              "quantity": 1,
+              "emoji": "🎧"
+            }
+          ],
+          "subtotal": 149.99,
+          "shipping": 0,
+          "discount": 0,
+          "total": 149.99,
+          "deliveryOption": "standard",
+          "couponCode": null,
+          "status": "pending",
+          "createdAt": "2024-01-25T10:00:00Z"
+        }
+      ]
+    }
+  },
+  "relationships": {
+    "users_to_orders": "One-to-Many: One user can have multiple orders (userId in Order references User._id)",
+    "products_to_orders": "Many-to-Many: Products are referenced in order items by productId",
+    "cart_session": "Cart is stored in session, not in database (session-based cart management)"
+  },
+  "indexes": {
+    "users": ["email (unique)"],
+    "products": ["productId (unique)", "category"],
+    "orders": ["userId"]
+  },
+  "notes": [
+    "Product quantities are automatically updated when orders are placed",
+    "Cart is managed via express-session (server-side session storage)",
+    "User passwords are hashed using bcryptjs before storage",
+    "All prices are stored in GBP (£) format",
+    "Product stock status (inStock) is automatically updated based on quantity"
+  ]
+}

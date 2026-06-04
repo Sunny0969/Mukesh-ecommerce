@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shop all products at Nova Shop — Electronics, Fashion, Home & more" />
+  <title>Shop All Products — Nova Shop</title>
+  <link rel="stylesheet" href="/Style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Nova<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" class="active">Shop</a></li>
+        <li><a href="login.html">Account</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" aria-label="Shopping cart">
+          <button class="nav-cart-btn" aria-label="View cart">
+            🛒
+            <span class="cart-count hidden" aria-live="polite">0</span>
+          </button>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Shop All Products</h1>
+      <ol class="breadcrumb" aria-label="Breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li class="active">Shop</li>
+      </ol>
+    </div>
+  </header>
+
+  <!-- ===== SHOP SECTION ===== -->
+  <main class="section" id="main-content">
+    <div class="container">
+
+      <!-- Category Chips -->
+      <div class="categories-strip" role="group" aria-label="Filter by category" style="margin-bottom:2rem">
+        <button class="category-chip active" data-category="all">All Products</button>
+        <button class="category-chip" data-category="electronics">📱 Electronics</button>
+        <button class="category-chip" data-category="fashion">👗 Fashion</button>
+        <button class="category-chip" data-category="home">🏡 Home</button>
+        <button class="category-chip" data-category="beauty">💄 Beauty</button>
+        <button class="category-chip" data-category="sports">⚽ Sports</button>
+      </div>
+
+      <div class="shop-layout">
+
+        <!-- ===== SIDEBAR FILTERS ===== -->
+        <aside class="filter-sidebar" aria-label="Product filters">
+          <h3 style="margin-bottom:1.5rem;font-size:1rem">Filter Products</h3>
+
+          <!-- Price Range -->
+          <div class="filter-section">
+            <div class="filter-title">Price Range</div>
+            <div class="range-group">
+              <div class="range-display">
+                <span>£0</span>
+                <span id="priceDisplay">£0 — £500</span>
+              </div>
+              <input type="range" id="priceRange" min="0" max="500" value="500"
+                     aria-label="Maximum price" step="10" />
+            </div>
+          </div>
+
+          <!-- Category checkboxes -->
+          <div class="filter-section">
+            <div class="filter-title">Category</div>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="electronics" checked />
+                Electronics (12)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="fashion" checked />
+                Fashion (18)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="home" checked />
+                Home & Living (9)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="beauty" checked />
+                Beauty (7)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="category" value="sports" checked />
+                Sports (5)
+              </label>
+            </div>
+          </div>
+
+          <!-- Colour -->
+          <div class="filter-section">
+            <div class="filter-title">Colour</div>
+            <div class="filter-color-swatches" role="group" aria-label="Filter by colour">
+              <button class="color-swatch" style="background:#1a1a2e" aria-label="Navy"></button>
+              <button class="color-swatch" style="background:#c8a84b" aria-label="Gold"></button>
+              <button class="color-swatch" style="background:#ffffff;border:2px solid #e0ddd6" aria-label="White"></button>
+              <button class="color-swatch" style="background:#0a0a0a" aria-label="Black"></button>
+              <button class="color-swatch" style="background:#9b2335" aria-label="Red"></button>
+              <button class="color-swatch" style="background:#2d6a4f" aria-label="Green"></button>
+              <button class="color-swatch" style="background:#b5651d" aria-label="Brown"></button>
+            </div>
+          </div>
+
+          <!-- Rating -->
+          <div class="filter-section">
+            <div class="filter-title">Min. Rating</div>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="rating" value="5" />
+                ★★★★★ only
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="rating" value="4" checked />
+                ★★★★☆+
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="rating" value="3" />
+                ★★★☆☆+
+              </label>
+            </div>
+          </div>
+
+          <!-- Availability -->
+          <div class="filter-section">
+            <div class="filter-title">Availability</div>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="availability" value="instock" checked />
+                In Stock
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="availability" value="sale" />
+                On Sale
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="availability" value="new" />
+                New Arrivals
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-outline btn-full btn-sm" onclick="location.reload()">Reset Filters</button>
+        </aside>
+
+        <!-- ===== PRODUCTS GRID ===== -->
+        <div>
+          <!-- Toolbar -->
+          <div class="shop-toolbar">
+            <p class="results-count">Showing 12 products</p>
+            <div class="toolbar-right">
+              <select class="sort-select" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name">Name A–Z</option>
+              </select>
+              <div class="view-toggle" role="group" aria-label="View mode">
+                <button class="view-btn active" data-view="grid" aria-label="Grid view">⊞</button>
+                <button class="view-btn" data-view="list" aria-label="List view">☰</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="products-grid" role="list" aria-label="Products" id="productsGrid">
+            <p class="products-placeholder" id="productsPlaceholder" style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--gray)">Loading products…</p>
+          </div><!-- /products-grid -->
+        </div>
+      </div><!-- /shop-layout -->
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Nova<span style="color:var(--gold)">.</span></a>
+          <p>Premium lifestyle products curated from around the world.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="products.html?cat=electronics">Electronics</a></li>
+            <li><a href="products.html?cat=fashion">Fashion</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="cart.html">My Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Nova Shop. All rights reserved.</p>
+        <div class="payment-icons">💳💳🅿️🍎</div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

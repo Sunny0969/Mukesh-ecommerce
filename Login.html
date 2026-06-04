@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to your Nova Shop account" />
+  <title>Sign In — Nova Shop</title>
+  <link rel="stylesheet" href="/Style.css" />
+  <style>
+    .auth-tabs { display:flex; border-bottom:2px solid var(--gray-light); margin-bottom:2rem; }
+    .auth-tab {
+      flex:1; padding:0.85rem; text-align:center; font-size:0.85rem; font-weight:600;
+      letter-spacing:0.06em; text-transform:uppercase; cursor:pointer; border:none;
+      background:none; color:var(--gray); transition:var(--transition); position:relative;
+      font-family:var(--font-body);
+    }
+    .auth-tab::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:2px; background:var(--black); transform:scaleX(0); transition:transform var(--transition); }
+    .auth-tab.active { color:var(--black); }
+    .auth-tab.active::after { transform:scaleX(1); }
+    .auth-panel { display:none; }
+    .auth-panel.active { display:block; animation:fadeSlideUp 0.3s ease both; }
+    @keyframes errorShake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+    .error-shake { animation:errorShake 0.4s ease; }
+    .social-login { display:flex; gap:0.75rem; }
+    .social-login-btn {
+      flex:1; padding:0.7rem; border:2px solid var(--gray-light); border-radius:var(--radius);
+      background:white; cursor:pointer; font-size:0.85rem; font-weight:600;
+      display:flex; align-items:center; justify-content:center; gap:0.5rem;
+      transition:var(--transition); font-family:var(--font-body); color:var(--black);
+    }
+    .social-login-btn:hover { border-color:var(--black); background:var(--cream); }
+    .forgot-link { font-size:0.8rem; color:var(--gray); text-decoration:underline; cursor:pointer; transition:color var(--transition); }
+    .forgot-link:hover { color:var(--black); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Nova<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="login.html" class="active">Account</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html">
+          <button class="nav-cart-btn" aria-label="View cart">🛒
+            <span class="cart-count hidden">0</span>
+          </button>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== AUTH PAGE ===== -->
+  <main class="auth-page" id="main-content">
+    <div class="auth-bg-decor" aria-hidden="true">
+      <div class="decor-circle" style="width:600px;height:600px;top:-200px;right:-100px;"></div>
+      <div class="decor-circle" style="width:400px;height:400px;bottom:-100px;left:-100px;"></div>
+    </div>
+
+    <div style="width:100%;max-width:480px;">
+
+      <!-- Logo -->
+      <div style="text-align:center;margin-bottom:2rem;">
+        <a href="index.html" class="nav-logo" style="font-size:2rem;display:inline-block;margin-bottom:0.5rem;">Nova<span>.</span></a>
+        <p style="font-size:0.875rem;color:var(--gray)">Your premium shopping destination</p>
+      </div>
+
+      <div class="auth-card">
+
+        <!-- Tabs -->
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" role="tab" aria-selected="true" aria-controls="loginPanel" id="loginTab" onclick="switchTab('login')">Sign In</button>
+          <button class="auth-tab" role="tab" aria-selected="false" aria-controls="registerPanel" id="registerTab" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- ===== LOGIN PANEL ===== -->
+        <div class="auth-panel active" id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+          <h2 style="margin-bottom:0.35rem;font-size:1.5rem;">Welcome back</h2>
+          <p style="margin-bottom:1.75rem;font-size:0.875rem;">Sign in to access your account</p>
+
+          <!-- Social Login -->
+          <div class="social-login" style="margin-bottom:1.25rem;">
+            <button class="social-login-btn" type="button" aria-label="Continue with Google">
+              <span>G</span> Google
+            </button>
+            <button class="social-login-btn" type="button" aria-label="Continue with Apple">
+              <span>🍎</span> Apple
+            </button>
+          </div>
+
+          <div class="divider">or continue with email</div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" class="form-control"
+                     placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                <label class="form-label" for="password" style="margin-bottom:0;">Password <span class="required">*</span></label>
+                <a href="#" class="forgot-link" onclick="showForgotPassword(event)">Forgot password?</a>
+              </div>
+              <div class="input-group">
+                <input type="password" id="password" name="password" class="form-control"
+                       placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="input-suffix toggle-password" data-target="password" aria-label="Toggle password visibility">👁</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="rememberMe" name="rememberMe" />
+                Keep me signed in for 30 days
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Sign In →</button>
+          </form>
+
+          <p style="text-align:center;font-size:0.8rem;color:var(--gray);margin-top:1.5rem;">
+            Don't have an account?
+            <a href="#" style="color:var(--black);font-weight:600;text-decoration:underline;" onclick="switchTab('register');return false;">Create one free</a>
+          </p>
+        </div>
+
+        <!-- ===== REGISTER PANEL ===== -->
+        <div class="auth-panel" id="registerPanel" role="tabpanel" aria-labelledby="registerTab">
+          <h2 style="margin-bottom:0.35rem;font-size:1.5rem;">Create your account</h2>
+          <p style="margin-bottom:1.75rem;font-size:0.875rem;">Join thousands of happy shoppers</p>
+
+          <form id="registerForm" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="firstName">First Name <span class="required">*</span></label>
+                <input type="text" id="firstName" name="firstName" class="form-control"
+                       placeholder="John" autocomplete="given-name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Last Name <span class="required">*</span></label>
+                <input type="text" id="lastName" name="lastName" class="form-control"
+                       placeholder="Smith" autocomplete="family-name" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regEmail">Email Address <span class="required">*</span></label>
+              <input type="email" id="regEmail" name="regEmail" class="form-control"
+                     placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" class="form-control"
+                     placeholder="+44 7911 123456" autocomplete="tel" required />
+              <div class="form-hint">UK format preferred, e.g. +44 7911 123456</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" class="form-control" name="dob" id="dob"
+                     max="2006-01-01" autocomplete="bday" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Password <span class="required">*</span></label>
+              <div class="input-group">
+                <input type="password" id="regPassword" name="regPassword" class="form-control"
+                       placeholder="Create a strong password" autocomplete="new-password" required />
+                <button type="button" class="input-suffix toggle-password" data-target="regPassword" aria-label="Toggle password visibility">👁</button>
+              </div>
+              <div class="password-strength">
+                <div class="strength-bar"><div class="strength-fill" style="width:0%"></div></div>
+                <div class="strength-text"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regConfirmPassword">Confirm Password <span class="required">*</span></label>
+              <div class="input-group">
+                <input type="password" id="regConfirmPassword" name="regConfirmPassword" class="form-control"
+                       placeholder="Repeat your password" autocomplete="new-password" required />
+                <button type="button" class="input-suffix toggle-password" data-target="regConfirmPassword" aria-label="Toggle confirm password">👁</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">How did you hear about us?</label>
+              <select class="form-control" name="referral" id="referral">
+                <option value="">Select an option...</option>
+                <option value="social">Social Media</option>
+                <option value="friend">Friend / Family</option>
+                <option value="search">Search Engine</option>
+                <option value="advert">Advertisement</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="termsAccepted" name="termsAccepted" required />
+                  I agree to the <a href="#" style="color:var(--black);text-decoration:underline;">Terms & Conditions</a>
+                  and <a href="#" style="color:var(--black);text-decoration:underline;">Privacy Policy</a>
+                  <span class="required">*</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="marketing" id="marketing" />
+                  Send me exclusive deals and new product updates
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full">Create My Account →</button>
+          </form>
+
+          <p style="text-align:center;font-size:0.8rem;color:var(--gray);margin-top:1.5rem;">
+            Already have an account?
+            <a href="#" style="color:var(--black);font-weight:600;text-decoration:underline;" onclick="switchTab('login');return false;">Sign in here</a>
+          </p>
+        </div>
+
+      </div><!-- /auth-card -->
+
+      <!-- Back to shop -->
+      <div style="text-align:center;margin-top:1.5rem;">
+        <a href="products.html" style="font-size:0.8rem;color:var(--gray);text-decoration:underline;">
+          ← Continue shopping without account
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+  <script>
+    function switchTab(tab) {
+      const panels = { login: 'loginPanel', register: 'registerPanel' };
+      const tabs = { login: 'loginTab', register: 'registerTab' };
+      Object.keys(panels).forEach(key => {
+        document.getElementById(panels[key]).classList.toggle('active', key === tab);
+        const tabEl = document.getElementById(tabs[key]);
+        tabEl.classList.toggle('active', key === tab);
+        tabEl.setAttribute('aria-selected', key === tab);
+      });
+    }
+
+    function showForgotPassword(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      if (email && /\S+@\S+\.\S+/.test(email)) {
+        showToast(`📧 Password reset link sent to ${email}`, 'success');
+      } else {
+        showToast('⚠️ Enter your email address first', 'error');
+        document.getElementById('email').focus();
+      }
+    }
+
+    // Check if should show register tab (from URL)
+    if (window.location.hash === '#register') switchTab('register');
+  </script>
+</body>
+</html>
